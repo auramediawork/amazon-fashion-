@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Fashion SS25 — Visual Reference Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN SYSTEM — CSS VARIABLES
+   ============================================================ */
+:root {
+  --ivory:        #FAF7F0;
+  --charcoal:     #1C1C1C;
+  --terracotta:   #C8614A;
+  --sage:         #7A9E7E;
+  --dusty-rose:   #E8B4A0;
+  --warm-sand:    #D4B896;
+  --white:        #FFFFFF;
+  --grey-light:   #F0EEEB;
+  --grey-text:    #999999;
+  --border:       #EAE6DE;
+  --font-h:       'Playfair Display', serif;
+  --font-b:       'Inter', sans-serif;
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; }
+button { cursor:pointer; border:none; background:none; font:inherit; }
+
+/* ============================================================
+   PAGE SHELL
+   ============================================================ */
+body {
+  background: #111;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 48px 20px 60px;
+  font-family: var(--font-b);
+}
+
+.page-label {
+  font-family: var(--font-b);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+/* ============================================================
+   PHONE FRAME
+   ============================================================ */
+.phone {
+  width: 390px;
+  height: 844px;
+  background: var(--ivory);
+  border-radius: 52px;
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    0 0 0 2px #333,
+    0 0 0 10px #1a1a1a,
+    0 0 0 12px #3a3a3a,
+    0 30px 80px rgba(0,0,0,0.9),
+    inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+.phone-notch {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 126px; height: 34px;
+  background: #111;
+  border-radius: 0 0 22px 22px;
+  z-index: 200;
+}
+
+/* ============================================================
+   SCROLLABLE SCREEN
+   ============================================================ */
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  background: var(--ivory);
+  padding-top: 38px;   /* below notch */
+  padding-bottom: 64px; /* above nav */
+}
+.screen::-webkit-scrollbar { display:none; }
+.screen { -ms-overflow-style:none; scrollbar-width:none; }
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
+.top-bar {
+  position: sticky;
+  top: 0; z-index: 100;
+  background: rgba(250,247,240,0.96);
+  backdrop-filter: blur(8px);
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 6px;
+}
+
+.brand {
+  font-family: var(--font-h);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--charcoal);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.brand em { color: var(--terracotta); font-style: normal; }
+
+.top-icons { display:flex; gap:12px; align-items:center; }
+.ico {
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--charcoal);
+  position: relative;
+}
+.badge {
+  position: absolute; top: 3px; right: 3px;
+  width: 14px; height: 14px;
+  background: var(--terracotta);
+  border-radius: 50%;
+  font-size: 8px; font-weight: 700;
+  color: #fff;
+  display: flex; align-items:center; justify-content:center;
+  font-family: var(--font-b);
+}
+
+.search-row {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--grey-light);
+  border-radius: 22px;
+  padding: 9px 14px;
+  margin-bottom: 10px;
+}
+.search-row svg { flex-shrink:0; color: var(--grey-text); }
+.search-row span {
+  font-size: 13px; color: var(--grey-text); font-weight: 400;
+}
+
+/* ============================================================
+   SHARED SECTION STYLES
+   ============================================================ */
+.sec { padding: 24px 0 8px; }
+
+.sec-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 0 16px; margin-bottom: 14px;
+}
+.sec-titles { display:flex; flex-direction:column; gap:2px; }
+.sec-label {
+  font-size: 9px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--sage);
+}
+.sec-label.rose { color: #C0748A; }
+.sec-label.terra { color: var(--terracotta); }
+
+.sec-title {
+  font-family: var(--font-h);
+  font-size: 21px; font-weight: 700;
+  color: var(--charcoal); line-height: 1.2;
+}
+.see-all {
+  font-size: 12px; color: var(--terracotta);
+  font-weight: 500; white-space: nowrap;
+}
+
+.divider { height: 1px; background: var(--border); margin: 8px 16px 0; }
+
+/* ============================================================
+   HERO CAROUSEL
+   ============================================================ */
+.hero { position:relative; height: 500px; overflow: hidden; }
+
+.slides-track {
+  display: flex; height: 100%;
+  transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+}
+
+.slide {
+  min-width: 390px; height: 100%;
+  position: relative; overflow: hidden;
+}
+
+/* Gradient art photography simulations */
+.slide-1 {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(18,10,6,0.88) 100%),
+    linear-gradient(150deg,
+      #3D1C0A 0%, #7B3A1A 15%, #B5622A 30%,
+      #D4904A 45%, #E8C070 58%,
+      #C88040 72%, #8B4A20 85%, #4A2010 100%);
+}
+.slide-2 {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(8,18,12,0.88) 100%),
+    linear-gradient(150deg,
+      #1A3020 0%, #2E5040 15%, #4A7860 30%,
+      #70A880 45%, #A8CCA0 58%,
+      #80B890 72%, #508060 85%, #284838 100%);
+}
+.slide-3 {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(20,8,18,0.88) 100%),
+    linear-gradient(150deg,
+      #28082A 0%, #5A1060 15%, #8B2080 30%,
+      #C050A0 45%, #E080C0 58%,
+      #D060B0 72%, #A03080 85%, #601050 100%);
+}
+
+/* Abstract fashion shape inside hero */
+.slide-art {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.shape-oval {
+  width: 130px; height: 240px; border-radius: 65px;
+  border: 1px solid rgba(255,255,255,0.12);
+  position: absolute; top: 60px;
+}
+.shape-oval-2 {
+  width: 90px; height: 170px; border-radius: 45px;
+  border: 1px solid rgba(255,255,255,0.08);
+  position: absolute; top: 80px;
+}
+.shape-circle {
+  width: 200px; height: 200px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.06);
+  position: absolute; top: 30px;
+}
+
+.slide-content {
+  position: absolute; bottom:0; left:0; right:0;
+  padding: 0 20px 76px;
+}
+.slide-eyebrow {
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 8px;
+}
+.slide-title {
+  font-family: var(--font-h);
+  font-size: 40px; font-weight: 700;
+  color: #fff; line-height: 1.0; margin-bottom: 4px;
+}
+.slide-sub {
+  font-family: var(--font-h);
+  font-size: 18px; font-weight: 400; font-style: italic;
+  color: rgba(255,255,255,0.7); margin-bottom: 22px;
+}
+.hero-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--terracotta);
+  color: #fff; font-size: 13px; font-weight: 500;
+  padding: 13px 26px; border-radius: 24px;
+  letter-spacing: 0.3px;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.hero-btn:active { transform: scale(0.97); opacity:0.9; }
+
+.hero-dots {
+  position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 6px; align-items: center;
+}
+.dot {
+  height: 6px; border-radius: 3px;
+  background: rgba(255,255,255,0.35);
+  transition: all 0.35s; cursor:pointer;
+  width: 6px;
+}
+.dot.on { width: 20px; background: #fff; }
+
+/* ============================================================
+   CATEGORY SCROLL
+   ============================================================ */
+.cat-scroll {
+  display: flex; gap: 14px;
+  padding: 4px 16px 14px;
+  overflow-x: auto; -ms-overflow-style:none; scrollbar-width:none;
+}
+.cat-scroll::-webkit-scrollbar { display:none; }
+
+.cat-item {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 7px; flex-shrink: 0; cursor: pointer;
+}
+.cat-circle {
+  width: 72px; height: 72px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; position: relative; overflow: hidden;
+  transition: transform 0.2s;
+}
+.cat-circle::after {
+  content:''; position:absolute; inset:0; border-radius:50%;
+  border: 2px solid rgba(255,255,255,0.25);
+}
+.cat-item:active .cat-circle { transform: scale(0.93); }
+
+.c1 { background: linear-gradient(135deg,#F0B090,#C8614A); }
+.c2 { background: linear-gradient(135deg,#B0D0B0,#6A9E7A); }
+.c3 { background: linear-gradient(135deg,#90B0D8,#3A6EA8); }
+.c4 { background: linear-gradient(135deg,#F0C0CC,#D07898); }
+.c5 { background: linear-gradient(135deg,#D8C8A8,#A89068); }
+.c6 { background: linear-gradient(135deg,#C8B8D8,#9870C8); }
+.c7 { background: linear-gradient(135deg,#F0D8B0,#C8A060); }
+
+.cat-name {
+  font-size: 10px; font-weight: 500;
+  color: var(--charcoal); text-align:center;
+}
+
+/* ============================================================
+   VALENTINE'S SECTION
+   ============================================================ */
+.val-sec {
+  background: linear-gradient(180deg,#FDF4F0 0%, var(--ivory) 100%);
+  padding: 24px 0 16px;
+}
+
+.val-label-row {
+  display: flex; align-items: center; gap: 6px;
+  padding: 0 16px; margin-bottom: 2px;
+}
+
+.prod-scroll {
+  display: flex; gap: 12px;
+  padding: 4px 16px 12px;
+  overflow-x: auto; -ms-overflow-style:none; scrollbar-width:none;
+}
+.prod-scroll::-webkit-scrollbar { display:none; }
+
+.prod-card {
+  width: 148px; flex-shrink: 0;
+  background: #fff; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.prod-card:active {
+  transform: scale(0.97);
+  box-shadow: 0 1px 6px rgba(0,0,0,0.09);
+}
+
+.prod-img {
+  width: 100%; height: 136px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 38px; position: relative; overflow: hidden;
+}
+.pi1 { background: linear-gradient(135deg,#FDE8E0,#F0C4B0,#E0A090); }
+.pi2 { background: linear-gradient(135deg,#FFF0F2,#FFD6DE,#FFAABB); }
+.pi3 { background: linear-gradient(135deg,#F5F0FF,#DDD0FF,#C0A0FF); }
+.pi4 { background: linear-gradient(135deg,#FFFAE0,#FFE8A0,#FFD055); }
+
+.prod-info { padding: 10px 10px 8px; }
+
+.prod-name {
+  font-size: 11px; font-weight: 500; color: var(--charcoal);
+  margin-bottom: 4px; line-height:1.3;
+  white-space: nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+.stars-row { display:flex; align-items:center; gap:3px; margin-bottom:6px; }
+.stars { display:flex; gap:1px; }
+.s { font-size: 9px; }
+.s.f { color: #F5C518; }
+.s.e { color: #DDD; }
+.r-txt { font-size: 9px; color: var(--grey-text); }
+
+.prod-foot { display:flex; align-items:center; justify-content:space-between; }
+.prod-price { font-size: 13px; font-weight: 700; color: var(--charcoal); }
+
+.add-b {
+  width: 28px; height: 28px;
+  background: var(--terracotta); border-radius: 50%;
+  display:flex; align-items:center; justify-content:center;
+  color: #fff; font-size: 18px; font-weight: 300;
+  transition: transform 0.15s;
+}
+.add-b:active { transform: scale(1.18); }
+
+.view-all-row { text-align:right; padding: 2px 16px 6px; }
+
+/* ============================================================
+   EDITORIAL SECTION
+   ============================================================ */
+.edit-img {
+  width: 100%; height: 330px;
+  position: relative; overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(18,12,6,0.78) 100%),
+    linear-gradient(160deg,
+      #3C2A18 0%, #7A5420 18%, #C89040 35%,
+      #E0B850 50%, #C89040 65%,
+      #8A6030 80%, #4C3018 100%);
+}
+
+.edit-shape {
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  pointer-events:none;
+}
+.e-oval {
+  width: 160px; height: 280px; border-radius: 80px;
+  border: 1.5px solid rgba(255,255,255,0.1); position:absolute;
+}
+.e-oval-sm {
+  width: 110px; height: 190px; border-radius: 55px;
+  border: 1px solid rgba(255,255,255,0.07); position:absolute;
+}
+
+.tag {
+  position: absolute;
+  display: flex; align-items: center; gap: 5px;
+  cursor: pointer;
+}
+.tag-dot {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(255,255,255,0.88);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; color: var(--charcoal);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  animation: pulse 2.5s infinite;
+  flex-shrink:0;
+}
+.tag-pill {
+  background: rgba(255,255,255,0.88);
+  padding: 3px 8px; border-radius: 20px;
+  font-size: 9px; font-weight: 600; color: var(--charcoal);
+  white-space: nowrap;
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+  50% { box-shadow: 0 2px 16px rgba(255,255,255,0.5); transform:scale(1.08); }
+}
+
+.edit-caption {
+  position: absolute; bottom:0; left:0; right:0;
+  padding: 0 16px 16px;
+}
+.edit-eyebrow {
+  font-size: 9px; font-weight:600; letter-spacing:2px;
+  text-transform:uppercase; color:rgba(255,255,255,0.55);
+  margin-bottom:4px;
+}
+.edit-title {
+  font-family: var(--font-h);
+  font-size: 24px; font-weight:700; color:#fff; line-height:1.1;
+}
+
+.prod-list { padding: 0 16px; }
+
+.list-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.list-item:last-child { border-bottom: none; }
+
+.l-thumb {
+  width: 50px; height: 50px; border-radius: 10px;
+  flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size: 20px;
+}
+.lt1 { background: linear-gradient(135deg,#EEE0C8,#D0C0A0); }
+.lt2 { background: linear-gradient(135deg,#D8EED0,#A8C8A0); }
+.lt3 { background: linear-gradient(135deg,#EED8E0,#C8A0B0); }
+
+.l-info { flex:1; }
+.l-name { font-size: 12px; font-weight:500; color: var(--charcoal); margin-bottom:2px; }
+.l-price { font-size: 13px; font-weight:700; color: var(--charcoal); }
+
+.l-add {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1.5px solid var(--terracotta);
+  display:flex; align-items:center; justify-content:center;
+  font-size: 17px; color: var(--terracotta);
+  transition: all 0.15s; background: transparent;
+}
+.l-add:active { background: var(--terracotta); color:#fff; transform:scale(1.1); }
+
+.look-btn {
+  display: block;
+  width: calc(100% - 32px); margin: 16px auto 0;
+  padding: 15px; background: var(--charcoal);
+  color: #fff; text-align:center;
+  font-size: 13px; font-weight:600; letter-spacing:0.5px;
+  border-radius: 26px;
+  transition: opacity 0.2s;
+}
+.look-btn:active { opacity: 0.82; }
+
+/* ============================================================
+   OCCASIONS SECTION
+   ============================================================ */
+.occ-sec { padding: 24px 0 16px; }
+
+.occ-lg {
+  margin: 0 16px 12px;
+  height: 196px; border-radius: 22px;
+  position:relative; overflow:hidden;
+  cursor:pointer;
+  transition: transform 0.2s;
+}
+.occ-lg:active { transform: scale(0.99); }
+
+.occ-brunch {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0) 20%, rgba(14,10,4,0.78) 100%),
+    linear-gradient(135deg,
+      #80CEE8 0%, #98D8C0 25%, #F0E070 55%,
+      #FFD000 75%, #FFA020 100%);
+}
+
+.occ-sm-row { display:flex; gap:12px; padding: 0 16px; }
+
+.occ-sm {
+  flex:1; height: 164px; border-radius: 22px;
+  position:relative; overflow:hidden;
+  cursor:pointer;
+  transition: transform 0.2s;
+}
+.occ-sm:active { transform: scale(0.97); }
+
+.occ-picnic {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0) 20%, rgba(8,14,4,0.78) 100%),
+    linear-gradient(135deg,
+      #90EE90 0%, #9ACD30 30%, #D8A820 60%, #C88030 100%);
+}
+.occ-date {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0) 20%, rgba(10,4,14,0.82) 100%),
+    linear-gradient(135deg,
+      #2C1454 0%, #7020A0 30%, #C040C0 65%, #FFAA50 100%);
+}
+
+.occ-content {
+  position:absolute; bottom:0; left:0; right:0;
+  padding: 0 14px 14px;
+}
+.occ-tag {
+  font-size: 8px; font-weight:600; letter-spacing:2px;
+  text-transform:uppercase; color:rgba(255,255,255,0.55);
+  margin-bottom:3px;
+}
+.occ-title {
+  font-family: var(--font-h);
+  font-weight:700; color:#fff; line-height:1.1;
+  font-size: 20px;
+}
+.occ-title.sm { font-size: 16px; }
+.occ-cta {
+  font-size: 10px; color:rgba(255,255,255,0.65);
+  font-weight:500; margin-top:3px;
+}
+
+/* ============================================================
+   BOTTOM NAV
+   ============================================================ */
+.bottom-nav {
+  position: sticky; bottom:0; z-index:100;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border);
+  display: flex; align-items:center;
+  height: 60px; padding: 0 6px;
+}
+
+.nav-item {
+  flex:1;
+  display:flex; flex-direction:column; align-items:center;
+  gap: 3px; cursor:pointer; padding: 8px 0;
+  transition: all 0.2s; position:relative;
+}
+.n-ico {
+  width: 22px; height: 22px;
+  display:flex; align-items:center; justify-content:center;
+  color: #AAA; transition: color 0.2s;
+}
+.n-lbl {
+  font-size: 9px; color:#AAA; font-weight:500;
+  transition: color 0.2s;
+}
+.nav-item.on .n-ico,
+.nav-item.on .n-lbl { color: var(--terracotta); }
+
+.n-dot {
+  display:none;
+  width: 4px; height: 4px; border-radius:50%;
+  background: var(--terracotta);
+  position:absolute; bottom:3px;
+}
+.nav-item.on .n-dot { display:block; }
+
+/* ============================================================
+   SCROLL-IN ANIMATIONS
+   ============================================================ */
+.fadeup {
+  opacity:0; transform:translateY(22px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.fadeup.in { opacity:1; transform:translateY(0); }
+
+.fadeup:nth-child(2) { transition-delay: 0.08s; }
+.fadeup:nth-child(3) { transition-delay: 0.16s; }
+.fadeup:nth-child(4) { transition-delay: 0.24s; }
+
+</style>
+</head>
+
+<body>
+
+<p class="page-label">Amazon Fashion SS25 — Visual Reference Prototype</p>
+
+<!-- ===================== PHONE ===================== -->
+<div class="phone">
+  <div class="phone-notch"></div>
+
+  <!-- ===================== SCREEN ===================== -->
+  <div class="screen" id="screen">
+
+    <!-- ===== TOP BAR ===== -->
+    <div class="top-bar">
+      <div class="top-row">
+        <div class="brand">AMAZON <em>FASHION</em></div>
+        <div class="top-icons">
+          <div class="ico">
+            <!-- Heart/Wishlist -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <div class="ico">
+            <!-- Cart -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <span class="badge">3</span>
+          </div>
+        </div>
+      </div>
+      <div class="search-row">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <span>Search fashion, brands &amp; more</span>
+      </div>
+    </div><!-- /top-bar -->
+
+
+    <!-- ===== SECTION 1 — HERO CAROUSEL ===== -->
+    <div class="hero">
+      <div class="slides-track" id="track">
+
+        <!-- Slide 1 -->
+        <div class="slide slide-1">
+          <div class="slide-art">
+            <div class="shape-circle"></div>
+            <div class="shape-oval"></div>
+            <div class="shape-oval-2"></div>
+          </div>
+          <div class="slide-content">
+            <p class="slide-eyebrow">New Season · SS25</p>
+            <h1 class="slide-title">Spring<br>Summer</h1>
+            <p class="slide-sub">2025 Collection</p>
+            <button class="hero-btn" onclick="scrollToSection('catSec')">
+              Explore Now
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide slide-2">
+          <div class="slide-art">
+            <div class="shape-circle"></div>
+            <div class="shape-oval"></div>
+          </div>
+          <div class="slide-content">
+            <p class="slide-eyebrow">Fresh Arrivals · Tops &amp; Dresses</p>
+            <h1 class="slide-title">Garden<br>Fresh</h1>
+            <p class="slide-sub">Soft textures, earthy tones</p>
+            <button class="hero-btn">Shop Dresses</button>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide slide-3">
+          <div class="slide-art">
+            <div class="shape-circle"></div>
+            <div class="shape-oval"></div>
+          </div>
+          <div class="slide-content">
+            <p class="slide-eyebrow">Valentine's · Curated Gifts</p>
+            <h1 class="slide-title">Made<br>with ♡</h1>
+            <p class="slide-sub">Gifts she'll remember</p>
+            <button class="hero-btn" onclick="scrollToSection('valSec')">Shop Gifts</button>
+          </div>
+        </div>
+
+      </div><!-- /track -->
+
+      <!-- Dots -->
+      <div class="hero-dots">
+        <div class="dot on" onclick="goSlide(0)"></div>
+        <div class="dot" onclick="goSlide(1)"></div>
+        <div class="dot" onclick="goSlide(2)"></div>
+      </div>
+    </div><!-- /hero -->
+
+
+    <!-- ===== SECTION 2 — SHOP BY CATEGORY ===== -->
+    <div class="sec fadeup" id="catSec">
+      <div class="sec-head">
+        <div class="sec-titles">
+          <span class="sec-label">Browse</span>
+          <span class="sec-title">Shop by Category</span>
+        </div>
+        <span class="see-all">See All →</span>
+      </div>
+      <div class="cat-scroll">
+        <div class="cat-item">
+          <div class="cat-circle c1">👗</div>
+          <span class="cat-name">Dresses</span>
+        </div>
+        <div class="cat-item">
+          <div class="cat-circle c2">👚</div>
+          <span class="cat-name">Tops</span>
+        </div>
+        <div class="cat-item">
+          <div class="cat-circle c3">👖</div>
+          <span class="cat-name">Jeans</span>
+        </div>
+        <div class="cat-item">
+          <div class="cat-circle c4">💄</div>
+          <span class="cat-name">Makeup</span>
+        </div>
+        <div class="cat-item">
+          <div class="cat-circle c5">👟</div>
+          <span class="cat-name">Shoes</span>
+        </div>
+        <div class="cat-item">
+          <div class="cat-circle c6">👜</div>
+          <span class="cat-name">Bags</span>
+        </div>
+        <div class="cat-item">
+          <div class="cat-circle c7">💍</div>
+          <span class="cat-name">Jewellery</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+
+    <!-- ===== SECTION 3 — VALENTINE'S ===== -->
+    <div class="sec val-sec fadeup" id="valSec">
+      <div class="sec-head">
+        <div class="sec-titles">
+          <div class="val-label-row" style="padding:0;margin-bottom:0">
+            <span style="font-size:13px">💝</span>
+            <span class="sec-label rose" style="padding:0">Valentine's Special</span>
+          </div>
+          <span class="sec-title">Perfect Gifts<br>for Your Someone</span>
+        </div>
+        <span class="see-all">See All →</span>
+      </div>
+
+      <div class="prod-scroll">
+
+        <div class="prod-card">
+          <div class="prod-img pi1">🌹</div>
+          <div class="prod-info">
+            <p class="prod-name">Rose Perfume Gift Set</p>
+            <div class="stars-row">
+              <div class="stars">
+                <span class="s f">★</span><span class="s f">★</span>
+                <span class="s f">★</span><span class="s f">★</span>
+                <span class="s e">★</span>
+              </div>
+              <span class="r-txt">4.2 (1.8k)</span>
+            </div>
+            <div class="prod-foot">
+              <span class="prod-price">₹ 1,299</span>
+              <button class="add-b">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="prod-card">
+          <div class="prod-img pi2">💐</div>
+          <div class="prod-info">
+            <p class="prod-name">Floral Jewellery Box</p>
+            <div class="stars-row">
+              <div class="stars">
+                <span class="s f">★</span><span class="s f">★</span>
+                <span class="s f">★</span><span class="s f">★</span>
+                <span class="s f">★</span>
+              </div>
+              <span class="r-txt">4.8 (920)</span>
+            </div>
+            <div class="prod-foot">
+              <span class="prod-price">₹ 2,499</span>
+              <button class="add-b">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="prod-card">
+          <div class="prod-img pi3">💜</div>
+          <div class="prod-info">
+            <p class="prod-name">Silk Scarf — Lavender</p>
+            <div class="stars-row">
+              <div class="stars">
+                <span class="s f">★</span><span class="s f">★</span>
+                <span class="s f">★</span><span class="s f">★</span>
+                <span class="s e">★</span>
+              </div>
+              <span class="r-txt">4.1 (632)</span>
+            </div>
+            <div class="prod-foot">
+              <span class="prod-price">₹ 899</span>
+              <button class="add-b">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="prod-card">
+          <div class="prod-img pi4">✨</div>
+          <div class="prod-info">
+            <p class="prod-name">Gold Charm Bracelet</p>
+            <div class="stars-row">
+              <div class="stars">
+                <span class="s f">★</span><span class="s f">★</span>
+                <span class="s f">★</span><span class="s f">★</span>
+                <span class="s f">★</span>
+              </div>
+              <span class="r-txt">4.9 (2.1k)</span>
+            </div>
+            <div class="prod-foot">
+              <span class="prod-price">₹ 3,199</span>
+              <button class="add-b">+</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /prod-scroll -->
+      <div class="view-all-row">
+        <span class="see-all">View All Valentine's Gifts →</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+
+    <!-- ===== SECTION 4 — EDITORIAL / SHOP THE LOOK ===== -->
+    <div class="sec fadeup" id="editSec">
+      <div class="sec-head">
+        <div class="sec-titles">
+          <span class="sec-label terra">Editorial</span>
+          <span class="sec-title">Shop the Look</span>
+        </div>
+        <span class="see-all">See More →</span>
+      </div>
+
+      <!-- Big editorial image -->
+      <div class="edit-img">
+        <div class="edit-shape">
+          <div class="e-oval"></div>
+          <div class="e-oval-sm"></div>
+        </div>
+
+        <!-- Interactive tags on image -->
+        <div class="tag" style="top:38%;left:20%">
+          <div class="tag-dot">+</div>
+          <div class="tag-pill">Floral Dress</div>
+        </div>
+        <div class="tag" style="top:62%;right:18%">
+          <div class="tag-dot">+</div>
+          <div class="tag-pill">Woven Bag</div>
+        </div>
+        <div class="tag" style="top:78%;left:22%">
+          <div class="tag-dot">+</div>
+          <div class="tag-pill">Gold Earrings</div>
+        </div>
+
+        <div class="edit-caption">
+          <p class="edit-eyebrow">Summer 2025 · Full Look</p>
+          <p class="edit-title">The Golden<br>Hour Edit</p>
+        </div>
+      </div>
+
+      <!-- Product strip -->
+      <div class="prod-list">
+
+        <div class="list-item">
+          <div class="l-thumb lt1">🌸</div>
+          <div class="l-info">
+            <p class="l-name">Floral Midi Dress</p>
+            <p class="l-price">₹ 2,199</p>
+          </div>
+          <button class="l-add">+</button>
+        </div>
+
+        <div class="list-item">
+          <div class="l-thumb lt2">👜</div>
+          <div class="l-info">
+            <p class="l-name">Woven Raffia Tote</p>
+            <p class="l-price">₹ 899</p>
+          </div>
+          <button class="l-add">+</button>
+        </div>
+
+        <div class="list-item">
+          <div class="l-thumb lt3">✨</div>
+          <div class="l-info">
+            <p class="l-name">Gold Hoop Earrings</p>
+            <p class="l-price">₹ 499</p>
+          </div>
+          <button class="l-add">+</button>
+        </div>
+
+      </div>
+
+      <button class="look-btn">Shop Complete Look</button>
+    </div>
+
+    <div class="divider" style="margin-top:24px"></div>
+
+
+    <!-- ===== SECTION 5 — SHOP BY OCCASION ===== -->
+    <div class="occ-sec sec fadeup" id="occSec">
+      <div class="sec-head">
+        <div class="sec-titles">
+          <span class="sec-label">Occasions</span>
+          <span class="sec-title">Dress for<br>the Moment</span>
+        </div>
+        <span class="see-all">See All →</span>
+      </div>
+
+      <!-- Large card — Brunch -->
+      <div class="occ-lg occ-brunch">
+        <div class="occ-content">
+          <p class="occ-tag">Occasion · Daytime</p>
+          <p class="occ-title">Brunch Ready</p>
+          <p class="occ-cta">Explore looks →</p>
+        </div>
+      </div>
+
+      <!-- Two small cards -->
+      <div class="occ-sm-row">
+        <div class="occ-sm occ-picnic">
+          <div class="occ-content">
+            <p class="occ-tag">Occasion</p>
+            <p class="occ-title sm">Garden<br>Picnic</p>
+            <p class="occ-cta">Explore →</p>
+          </div>
+        </div>
+        <div class="occ-sm occ-date">
+          <div class="occ-content">
+            <p class="occ-tag">Occasion</p>
+            <p class="occ-title sm">Date<br>Night</p>
+            <p class="occ-cta">Explore →</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom breathing room -->
+      <div style="height:20px"></div>
+
+    </div><!-- /occ-sec -->
+
+  </div><!-- /screen -->
+
+
+  <!-- ===== BOTTOM NAVIGATION ===== -->
+  <div class="bottom-nav">
+
+    <div class="nav-item on" onclick="setNav(this)">
+      <div class="n-ico">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <span class="n-lbl">Home</span>
+      <div class="n-dot"></div>
+    </div>
+
+    <div class="nav-item" onclick="setNav(this)">
+      <div class="n-ico">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+      </div>
+      <span class="n-lbl">Categories</span>
+    </div>
+
+    <div class="nav-item" onclick="setNav(this)">
+      <div class="n-ico">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+      </div>
+      <span class="n-lbl">Cart</span>
+    </div>
+
+    <div class="nav-item" onclick="setNav(this)">
+      <div class="n-ico">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </div>
+      <span class="n-lbl">Wishlist</span>
+    </div>
+
+    <div class="nav-item" onclick="setNav(this)">
+      <div class="n-ico">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </div>
+      <span class="n-lbl">Account</span>
+    </div>
+
+  </div><!-- /bottom-nav -->
+
+</div><!-- /phone -->
+
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+/* ---------- HERO CAROUSEL ---------- */
+let cur = 0;
+const track  = document.getElementById('track');
+const dots   = document.querySelectorAll('.dot');
+
+function goSlide(n) {
+  cur = n;
+  track.style.transform = `translateX(-${n * 390}px)`;
+  dots.forEach((d,i) => d.classList.toggle('on', i === n));
+}
+
+// Auto-advance every 4 seconds
+let timer = setInterval(() => goSlide((cur + 1) % 3), 4000);
+
+// Pause on touch
+track.addEventListener('touchstart', () => clearInterval(timer), {passive:true});
+track.addEventListener('touchend', () => {
+  timer = setInterval(() => goSlide((cur + 1) % 3), 4000);
+}, {passive:true});
+
+
+/* ---------- BOTTOM NAV ---------- */
+function setNav(el) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('on'));
+  el.classList.add('on');
+}
+
+
+/* ---------- SCROLL INTO SECTION ---------- */
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    document.getElementById('screen').scrollTo({
+      top: el.offsetTop - 60,
+      behavior: 'smooth'
+    });
+  }
+}
+
+
+/* ---------- SCROLL-IN ANIMATIONS ---------- */
+const fades = document.querySelectorAll('.fadeup');
+const screen = document.getElementById('screen');
+
+function checkFades() {
+  const screenH = screen.clientHeight;
+  fades.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    const screenRect = screen.getBoundingClientRect();
+    const elTop = rect.top - screenRect.top;
+    if (elTop < screenH - 40) el.classList.add('in');
+  });
+}
+
+screen.addEventListener('scroll', checkFades, {passive:true});
+// Trigger once on load
+setTimeout(checkFades, 200);
+
+
+/* ---------- ADD TO CART MICRO INTERACTION ---------- */
+document.querySelectorAll('.add-b, .l-add').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    this.textContent = '✓';
+    this.style.background = '#7A9E7E';
+    if (this.classList.contains('l-add')) {
+      this.style.background = '#7A9E7E';
+      this.style.borderColor = '#7A9E7E';
+      this.style.color = '#fff';
+    }
+    const badge = document.querySelector('.badge');
+    if (badge) badge.textContent = parseInt(badge.textContent || 0) + 1;
+    setTimeout(() => {
+      this.textContent = '+';
+      this.style.background = '';
+      this.style.borderColor = '';
+      this.style.color = '';
+    }, 1400);
+  });
+});
+</script>
+
+</body>
+</html>
